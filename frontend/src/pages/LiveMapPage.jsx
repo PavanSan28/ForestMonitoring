@@ -7,14 +7,14 @@ const LiveMapPage = () => {
   const { devices, zones, stats } = useForestSystem();
   
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedZone, setSelectedZone] = useState('All');
+  const [selectedZone, setSelectedZone] = useState('ZONE-A');
   const [selectedStatus, setSelectedStatus] = useState('All');
   const [showZones, setShowZones] = useState(true);
 
   const filteredDevices = useMemo(() => {
     return devices.filter(device => {
       const matchSearch = device.deviceId.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchZone = selectedZone === 'All' || device.zone === selectedZone;
+      const matchZone = device.zoneId === selectedZone;
       
       let matchStatus = true;
       if (selectedStatus !== 'All') {
@@ -57,7 +57,6 @@ const LiveMapPage = () => {
               onChange={(e) => setSelectedZone(e.target.value)}
               className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-forest-500"
             >
-              <option value="All">All Zones</option>
               {zones.map(z => (
                 <option key={z.id} value={z.id}>{z.name}</option>
               ))}

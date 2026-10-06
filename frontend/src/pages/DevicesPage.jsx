@@ -11,25 +11,29 @@ export default function DevicesPage() {
   const [filterStatus, setFilterStatus] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 
+  const zoneDevices = useMemo(() => devices.filter((device) => device.zoneId === 'ZONE-A'), [devices]);
+
   const stats = useMemo(() => {
     const counts = { online: 0, offline: 0, warning: 0, maintenance: 0 };
-    devices.forEach((d) => {
-      if (d.status === 'online') counts.online++;
-      else if (d.status === 'offline') counts.offline++;
-      else if (d.status === 'warning') counts.warning++;
-      else if (d.status === 'maintenance') counts.maintenance++;
+    zoneDevices.forEach((d) => {
+      const deviceStatus = (d.deviceStatus || '').toLowerCase();
+      if (deviceStatus === 'online') counts.online++;
+      else if (deviceStatus === 'offline') counts.offline++;
+      else if (deviceStatus === 'warning') counts.warning++;
+      else if (deviceStatus === 'maintenance') counts.maintenance++;
     });
     return counts;
-  }, [devices]);
+  }, [zoneDevices]);
 
   const filteredDevices = useMemo(() => {
-    return devices.filter((d) => {
-      const matchesStatus = filterStatus === 'All' || d.status.toLowerCase() === filterStatus.toLowerCase();
+    return zoneDevices.filter((d) => {
+      const deviceStatus = (d.deviceStatus || '').toLowerCase();
+      const matchesStatus = filterStatus === 'All' || deviceStatus === filterStatus.toLowerCase();
       const matchesSearch = d.id.toLowerCase().includes(searchQuery.toLowerCase()) || 
                             d.name.toLowerCase().includes(searchQuery.toLowerCase());
       return matchesStatus && matchesSearch;
     });
-  }, [devices, filterStatus, searchQuery]);
+  }, [zoneDevices, filterStatus, searchQuery]);
 
   return (
     <div className="space-y-6">
@@ -111,7 +115,7 @@ export default function DevicesPage() {
             <DeviceCard
               key={device.id}
               device={device}
-              onSelectDevice={(id) => navigate(`/devices/${id}`)}
+              onSelectDevice={(selectedDevice) => navigate(`/devices/${selectedDevice.id}`)}
             />
           ))}
         </div>

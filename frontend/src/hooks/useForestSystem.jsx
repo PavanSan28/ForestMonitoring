@@ -28,7 +28,7 @@ export function ForestSystemProvider({ children }) {
           assignedZone: 'All Monitored Zones (A–E)',
         };
   });
-  const [isAuthenticated, setIsAuthenticated] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   // Mode: 'demo' (Mock Data + Live Simulation) or 'live' (REST API + Polling)
   const [dataMode, setDataMode] = useState('demo');
@@ -37,11 +37,11 @@ export function ForestSystemProvider({ children }) {
   const [isLoading, setIsLoading] = useState(false);
 
   // Selected Zone filter in Top Bar
-  const [selectedGlobalZone, setSelectedGlobalZone] = useState('ALL');
+  const [selectedGlobalZone, setSelectedGlobalZone] = useState('Forest Zone A');
   const [globalSearchQuery, setGlobalSearchQuery] = useState('');
 
   // Core state collections
-  const [zones, setZones] = useState(FOREST_ZONES);
+  const [zones, setZones] = useState(() => FOREST_ZONES.filter((zone) => zone.id === 'ZONE-A'));
   const [devices, setDevices] = useState(INITIAL_DEVICES);
   const [alerts, setAlerts] = useState(INITIAL_ALERTS);
   const [events, setEvents] = useState(INITIAL_EVENTS);

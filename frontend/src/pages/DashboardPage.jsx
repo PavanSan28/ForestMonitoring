@@ -5,7 +5,6 @@ import { useForestSystem } from '../hooks/useForestSystem';
 import StatusBadge from '../components/StatusBadge';
 import StatCard from '../components/StatCard';
 import AlertCard from '../components/AlertCard';
-import DetectionPipelineBanner from '../components/DetectionPipelineBanner';
 import ForestMap from '../components/ForestMap';
 import SensorChart from '../components/SensorChart';
 
@@ -87,33 +86,7 @@ export default function DashboardPage() {
         />
       </div>
 
-      {/* 3. LIVE FOREST MAP */}
-      <div className="bg-white rounded-2xl shadow-card border border-slate-200 overflow-hidden">
-        <div className="p-4 border-b border-slate-100 flex justify-between items-center bg-forest-50/50">
-          <h2 className="text-lg font-bold text-forest-900 flex items-center">
-            <MapPin className="w-5 h-5 mr-2 text-forest-600" />
-            Live Forest Map
-          </h2>
-          <button onClick={() => navigate('/map')} className="text-sm text-forest-600 hover:text-forest-800 font-medium">
-            View Full Map &rarr;
-          </button>
-        </div>
-        <div className="p-1">
-          <ForestMap
-            devices={devices}
-            zones={zones}
-            center={[18.5180, 73.8540]}
-            zoom={12}
-            heightClass="h-[440px]"
-            showZones={true}
-          />
-        </div>
-      </div>
-
-      {/* 4. DETECTION PIPELINE */}
-      <DetectionPipelineBanner thresholds={thresholds} />
-
-      {/* 5. ACTIVE ALERTS SECTION */}
+      {/* 3. ACTIVE ALERTS SECTION */}
       <div className="space-y-4">
         <div className="flex justify-between items-end">
           <h2 className="text-lg font-bold text-forest-900">Active Forest Alerts</h2>
@@ -142,7 +115,7 @@ export default function DashboardPage() {
         )}
       </div>
 
-      {/* 6. RECENT SENSOR TELEMETRY */}
+      {/* 4. RECENT SENSOR TELEMETRY */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="bg-white rounded-2xl shadow-card border border-slate-200 p-4">
           <SensorChart
@@ -168,6 +141,29 @@ export default function DashboardPage() {
             thresholdValue={thresholds.audioCritical}
             thresholdLabel="Critical Threshold"
             height={300}
+          />
+        </div>
+      </div>
+
+      {/* 5. LIVE FOREST MAP */}
+      <div className="bg-white rounded-2xl shadow-card border border-slate-200 overflow-hidden">
+        <div className="p-4 border-b border-slate-100 flex justify-between items-center bg-forest-50/50">
+          <h2 className="text-lg font-bold text-forest-900 flex items-center">
+            <MapPin className="w-5 h-5 mr-2 text-forest-600" />
+            Live Forest Map
+          </h2>
+          <button onClick={() => navigate('/map')} className="text-sm text-forest-600 hover:text-forest-800 font-medium">
+            View Full Map &rarr;
+          </button>
+        </div>
+        <div className="p-1">
+          <ForestMap
+            devices={devices}
+            zones={zones}
+            center={[18.5180, 73.8540]}
+            zoom={12}
+            heightClass="h-[440px]"
+            showZones={true}
           />
         </div>
       </div>

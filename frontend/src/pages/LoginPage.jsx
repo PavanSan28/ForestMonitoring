@@ -1,17 +1,53 @@
 import React, { useState } from 'react';
 import { useForestSystem } from '../hooks/useForestSystem';
-import { Trees, Shield, MapPin, Radio, Wifi, Lock, Eye, EyeOff } from 'lucide-react';
+import { Trees, Shield, MapPin, Wifi, Lock, Eye, EyeOff, Save } from 'lucide-react';
+
+const DEFAULT_LOGIN_ID = 'Pavan_San';
+const DEFAULT_PASSWORD = 'Pavan@12345';
 
 const LoginPage = () => {
   const { loginOfficer } = useForestSystem();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState(() => {
+    const savedLoginId = localStorage.getItem('silvaguard_login_id');
+    if (!savedLoginId) localStorage.setItem('silvaguard_login_id', DEFAULT_LOGIN_ID);
+    return savedLoginId || DEFAULT_LOGIN_ID;
+  });
+  const [password, setPassword] = useState(() => {
+    const savedPassword = localStorage.getItem('silvaguard_login_password');
+    if (!savedPassword) localStorage.setItem('silvaguard_login_password', DEFAULT_PASSWORD);
+    return savedPassword || DEFAULT_PASSWORD;
+  });
   const [rememberMe, setRememberMe] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [message, setMessage] = useState('');
+  const [messageType, setMessageType] = useState('success');
+
+  const handleSaveCredentials = () => {
+    if (!email.trim() || !password.trim()) {
+      setMessageType('error');
+      setMessage('Enter both a login ID and password.');
+      return;
+    }
+
+    localStorage.setItem('silvaguard_login_id', email.trim());
+    localStorage.setItem('silvaguard_login_password', password);
+    setMessageType('success');
+    setMessage('Login credentials saved successfully.');
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    loginOfficer(email, rememberMe);
+    const savedEmail = localStorage.getItem('silvaguard_login_id');
+    const savedPassword = localStorage.getItem('silvaguard_login_password');
+
+    if (email.trim() !== savedEmail || password !== savedPassword) {
+      setMessageType('error');
+      setMessage('The login ID or password is incorrect.');
+      return;
+    }
+
+    setMessage('');
+    loginOfficer(email.trim(), rememberMe);
   };
 
   return (
@@ -21,7 +57,7 @@ const LoginPage = () => {
         <div>
           <div className="flex items-center gap-3 mb-12">
             <Shield className="w-10 h-10 text-emerald-500" />
-            <h1 className="text-3xl font-bold tracking-tight">SilvaGuard IoT</h1>
+            <h1 className="text-3xl font-bold tracking-tight">ForestGuard IoT</h1>
           </div>
           
           <h2 className="text-4xl font-bold mb-6 leading-tight">
@@ -61,33 +97,15 @@ const LoginPage = () => {
                 <p className="text-forest-300 text-sm">Precise incident location mapping</p>
               </div>
             </div>
-
-            <div className="flex items-center gap-4">
-              <div className="bg-forest-900 p-3 rounded-xl border border-forest-800">
-                <Radio className="w-6 h-6 text-emerald-400" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-lg">IoT Sensor Network</h3>
-                <p className="text-forest-300 text-sm">ESP32-based mesh communication</p>
-              </div>
-            </div>
           </div>
         </div>
 
-        <div className="mt-16">
-          <p className="text-forest-400 text-sm">Powered by ESP32 & NodeMCU</p>
-          <div className="flex gap-2 mt-2">
-            <span className="px-3 py-1 bg-forest-900 border border-forest-800 rounded-md text-xs text-forest-300 font-mono">ESP32-WROOM-32</span>
-            <span className="px-3 py-1 bg-forest-900 border border-forest-800 rounded-md text-xs text-forest-300 font-mono">NEO-6M GPS</span>
-            <span className="px-3 py-1 bg-forest-900 border border-forest-800 rounded-md text-xs text-forest-300 font-mono">SW-420</span>
-          </div>
-        </div>
       </div>
 
       {/* Mobile Header (visible only on small screens) */}
       <div className="bg-forest-950 p-6 text-white md:hidden flex items-center gap-3">
         <Shield className="w-8 h-8 text-emerald-500" />
-        <h1 className="text-xl font-bold">SilvaGuard IoT</h1>
+        <h1 className="text-xl font-bold">ForestGuard IoT</h1>
       </div>
 
       {/* Right side - Login Form */}
@@ -95,19 +113,19 @@ const LoginPage = () => {
         <div className="w-full max-w-md bg-white rounded-2xl shadow-card border border-slate-200 p-8">
           <div className="text-center mb-8">
             <h2 className="text-2xl font-bold text-slate-800">Officer Portal Access</h2>
-            <p className="text-slate-500 text-sm mt-2">Sign in to access the monitoring dashboard</p>
+            <p className="text-slate-500 text-sm mt-2">Edit or set the login ID and password</p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-2">
-                Official Email Address
+                Login ID
               </label>
               <input
-                type="email"
+                type="text"
                 required
                 className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all"
-                placeholder="officer@forest.gov"
+                placeholder="Enter login ID"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
@@ -130,11 +148,26 @@ const LoginPage = () => {
                   type="button"
                   className="absolute right-4 top-3.5 text-slate-400 hover:text-slate-600"
                   onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
               </div>
             </div>
+
+            <button
+              type="button"
+              onClick={handleSaveCredentials}
+              className="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium py-2.5 rounded-xl transition-colors flex items-center justify-center gap-2"
+            >
+              <Save className="w-4 h-4" /> Save Login Credentials
+            </button>
+
+            {message && (
+              <p className={`text-sm rounded-lg px-3 py-2 ${messageType === 'error' ? 'bg-red-50 text-red-700' : 'bg-emerald-50 text-emerald-700'}`}>
+                {message}
+              </p>
+            )}
 
             <div className="flex items-center justify-between">
               <label className="flex items-center gap-2 cursor-pointer">

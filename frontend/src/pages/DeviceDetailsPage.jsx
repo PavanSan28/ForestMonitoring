@@ -13,7 +13,10 @@ export default function DeviceDetailsPage() {
   const navigate = useNavigate();
   const { devices, sensorStream, thresholds, events } = useForestSystem();
 
-  const device = useMemo(() => devices.find((d) => d.deviceId === deviceId || d.id === deviceId), [devices, deviceId]);
+  const device = useMemo(
+    () => devices.find((d) => (d.deviceId === deviceId || d.id === deviceId) && d.zoneId === 'ZONE-A'),
+    [devices, deviceId]
+  );
 
   const deviceEvents = useMemo(() => {
     return events.filter((e) => e.deviceId === deviceId);
@@ -45,7 +48,7 @@ export default function DeviceDetailsPage() {
             <h2 className="text-xl font-bold text-slate-900">{device.name}</h2>
             <p className="text-sm text-slate-500 mt-1">Zone: {device.zone}</p>
           </div>
-          <StatusBadge status={device.status} size="lg" />
+          <StatusBadge status={device.deviceStatus} size="lg" />
         </div>
         
         <div className="p-6 bg-slate-50 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

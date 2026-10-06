@@ -109,45 +109,6 @@ const AnalyticsPage = () => {
           </div>
         </div>
 
-        {/* Events by Forest Zone */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-card">
-          <h2 className="text-lg font-bold text-forest-900 mb-4">Events by Forest Zone</h2>
-          <div className="h-72">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={analyticsData?.eventsByZone || []} margin={{ top: 10, right: 10, left: 0, bottom: 20 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                <XAxis dataKey="zone" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#64748b' }} dy={10} />
-                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#64748b' }} />
-                <Tooltip
-                  contentStyle={{ borderRadius: '0.5rem', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
-                />
-                <Legend wrapperStyle={{ paddingTop: '20px' }} />
-                <Bar dataKey="normal" name="Normal" fill="#16a34a" radius={[4, 4, 0, 0]} maxBarSize={40} />
-                <Bar dataKey="suspicious" name="Suspicious" fill="#dc2626" radius={[4, 4, 0, 0]} maxBarSize={40} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-
-        {/* Device Activity Comparison */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-card">
-          <h2 className="text-lg font-bold text-forest-900 mb-4">Device Activity Comparison</h2>
-          <div className="h-72">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={analyticsData?.deviceActivityComparison || []} margin={{ top: 10, right: 10, left: 0, bottom: 20 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                <XAxis dataKey="device" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#64748b' }} dy={10} />
-                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#64748b' }} />
-                <Tooltip
-                  contentStyle={{ borderRadius: '0.5rem', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
-                />
-                <Legend wrapperStyle={{ paddingTop: '20px' }} />
-                <Bar dataKey="uptime" name="Uptime (%)" fill="#6366f1" radius={[4, 4, 0, 0]} maxBarSize={40} />
-                <Bar dataKey="alertsTriggered" name="Alerts Triggered" fill="#f59e0b" radius={[4, 4, 0, 0]} maxBarSize={40} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
       </div>
     </div>
   );

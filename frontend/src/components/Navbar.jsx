@@ -58,7 +58,7 @@ export default function Navbar({ onOpenMobileMenu }) {
           <div className="hidden sm:flex items-center gap-2 pr-3 border-r border-slate-200">
             <Trees className="w-5 h-5 text-forest-700" />
             <span className="text-xs font-extrabold uppercase tracking-wider text-forest-900">
-              Forest Monitoring System
+              ForestGuard IoT
             </span>
           </div>
 
@@ -71,7 +71,6 @@ export default function Navbar({ onOpenMobileMenu }) {
               onChange={(e) => setSelectedGlobalZone(e.target.value)}
               className="bg-transparent text-xs font-bold text-forest-900 focus:outline-none cursor-pointer"
             >
-              <option value="ALL">All Forest Zones (A–E)</option>
               {zones.map((z) => (
                 <option key={z.id} value={z.name}>
                   {z.name} — {z.sectorName.split(' ')[0]}

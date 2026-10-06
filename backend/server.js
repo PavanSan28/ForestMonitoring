@@ -83,7 +83,7 @@ app.use((err, _req, res, _next) => {
 
 // ── Start Server ─────────────────────────────────────────────────
 app.listen(PORT, () => {
-  console.log(`\n🌲  SilvaGuard IoT Forest Monitoring Backend`);
+  console.log(`\n🌲  ForestGuard IoT Forest Monitoring Backend`);
   console.log(`   Server running on http://localhost:${PORT}`);
   console.log(`   Health check:     http://localhost:${PORT}/api/health`);
   console.log(`   ESP32 ingest:     POST http://localhost:${PORT}/api/esp/event\n`);

@@ -43,7 +43,7 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
       )}
 
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-50 w-64 bg-forest-950 text-white flex flex-col justify-between border-r border-forest-900 transition-transform duration-200 ease-in-out ${
+        className={`fixed inset-y-0 left-0 z-50 flex h-screen w-64 flex-col justify-between overflow-hidden bg-forest-950 text-white border-r border-forest-900 transition-transform duration-200 ease-in-out ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
@@ -57,7 +57,7 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
               <div>
                 <div className="flex items-center gap-1.5">
                   <span className="font-extrabold text-base tracking-tight text-white">
-                    SilvaGuard
+                    ForestGuard
                   </span>
                   <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                     IoT

@@ -3,7 +3,7 @@ import { useForestSystem } from '../hooks/useForestSystem';
 import StatCard from '../components/StatCard';
 import { exportToCsv } from '../utils/formatters';
 import { 
-  FileSpreadsheet, FileDown, Download, Radio, AlertTriangle, 
+  FileSpreadsheet, Download, Radio, AlertTriangle, 
   CheckCircle, Activity, WifiOff, Map, AlertOctagon 
 } from 'lucide-react';
 
@@ -24,10 +24,6 @@ const ReportsPage = () => {
       { Metric: 'Forest Zones', Value: stats.totalZones }
     ];
     exportToCsv('forest_summary_report.csv', summaryData);
-  };
-
-  const handleDownloadPdf = () => {
-    alert('PDF generation would require a library like jsPDF - placeholder for production');
   };
 
   const handleExportRaw = () => {
@@ -55,43 +51,43 @@ const ReportsPage = () => {
         <StatCard 
           title="Monitored Devices" 
           value={stats.totalDevices} 
-          icon={<Radio />} 
+          icon={Radio} 
         />
         <StatCard 
           title="Total Alerts" 
           value={alerts.length} 
-          icon={<AlertTriangle />} 
+          icon={AlertTriangle} 
         />
         <StatCard 
           title="Suspicious Events" 
           value={suspiciousCount} 
-          icon={<AlertOctagon />} 
+          icon={AlertOctagon} 
         />
         <StatCard 
           title="Resolved Alerts" 
           value={resolvedAlerts} 
-          icon={<CheckCircle />} 
+          icon={CheckCircle} 
         />
         <StatCard 
           title="Active Devices" 
           value={stats.onlineDevices} 
-          icon={<Activity />} 
+          icon={Activity} 
         />
         <StatCard 
           title="Offline Devices" 
           value={offlineDevices} 
-          icon={<WifiOff />} 
+          icon={WifiOff} 
         />
         <StatCard 
           title="Forest Zones" 
           value={stats.totalZones} 
-          icon={<Map />} 
+          icon={Map} 
         />
       </div>
 
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
         <h2 className="text-lg font-bold text-forest-900 mb-4">Report Generation</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           
           <div className="border border-slate-200 rounded-xl p-6 flex flex-col items-center text-center hover:border-forest-400 transition-colors bg-slate-50">
             <div className="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-4">
@@ -104,20 +100,6 @@ const ReportsPage = () => {
               className="mt-auto bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors w-full"
             >
               Export Summary
-            </button>
-          </div>
-
-          <div className="border border-slate-200 rounded-xl p-6 flex flex-col items-center text-center hover:border-forest-400 transition-colors bg-slate-50">
-            <div className="w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center mb-4">
-              <FileDown className="w-8 h-8" />
-            </div>
-            <h3 className="font-bold text-slate-800 mb-2">Download PDF Report</h3>
-            <p className="text-sm text-slate-500 mb-6">Comprehensive printable report with charts and executive summaries.</p>
-            <button 
-              onClick={handleDownloadPdf}
-              className="mt-auto bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg font-medium transition-colors w-full"
-            >
-              Download PDF
             </button>
           </div>
 

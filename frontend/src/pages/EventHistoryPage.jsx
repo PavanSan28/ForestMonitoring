@@ -11,7 +11,7 @@ const EventHistoryPage = () => {
   const [filters, setFilters] = useState({
     date: '',
     deviceId: '',
-    zoneId: '',
+    zoneId: 'ZONE-A',
     eventType: '',
     status: ''
   });
@@ -25,7 +25,7 @@ const EventHistoryPage = () => {
     setFilters({
       date: '',
       deviceId: '',
-      zoneId: '',
+      zoneId: 'ZONE-A',
       eventType: '',
       status: ''
     });
@@ -116,7 +116,6 @@ const EventHistoryPage = () => {
               onChange={handleFilterChange}
               className="w-full text-sm border-slate-200 rounded-lg p-2 bg-slate-50"
             >
-              <option value="">All Zones</option>
               {zones.map(z => (
                 <option key={z.id} value={z.id}>{z.name}</option>
               ))}

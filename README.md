@@ -1,4 +1,4 @@
-# 🌲 SilvaGuard IoT — Smart Illegal Tree-Cutting Detection & Forest Monitoring System
+# 🌲 ForestGuard IoT — Smart Illegal Tree-Cutting Detection & Forest Monitoring System
 
 **Final-Year Engineering Project • React + Node.js + ESP32 + MongoDB**
 

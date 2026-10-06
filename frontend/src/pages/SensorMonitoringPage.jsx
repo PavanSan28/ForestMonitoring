@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useForestSystem } from '../hooks/useForestSystem';
 import StatCard from '../components/StatCard';
 import SensorChart from '../components/SensorChart';
-import { Activity, Volume2, Thermometer, Battery, Wifi, MapPin } from 'lucide-react';
+import { Activity, Volume2, Battery, MapPin } from 'lucide-react';
 
 const SensorMonitoringPage = () => {
   const { devices, sensorStream, thresholds } = useForestSystem();
@@ -34,7 +34,7 @@ const SensorMonitoringPage = () => {
       </div>
 
       {selectedDevice && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           <StatCard
             title="Current Vibration"
             value={`${(selectedDevice.lastVibration || 0).toFixed(2)} g`}
@@ -48,22 +48,10 @@ const SensorMonitoringPage = () => {
             icon={Volume2}
           />
           <StatCard
-            title="Temperature"
-            value={`${selectedDevice.temperature || 25}°C`}
-            icon={Thermometer}
-            statusType="neutral"
-          />
-          <StatCard
             title="Battery Level"
             value={`${selectedDevice.battery || 100}%`}
             icon={Battery}
             statusType={selectedDevice.battery < 20 ? 'danger' : 'success'}
-          />
-          <StatCard
-            title="Signal Strength"
-            value={`${selectedDevice.signalStrength || 100}%`}
-            icon={Wifi}
-            statusType={selectedDevice.signalStrength < 40 ? 'warning' : 'success'}
           />
           <StatCard
             title="GPS Status"
@@ -93,22 +81,6 @@ const SensorMonitoringPage = () => {
           color="#dc2626"
           thresholdValue={thresholds.audioCritical}
           thresholdLabel="Critical Threshold"
-          height={300}
-        />
-        <SensorChart
-          title="Composite Sensor Activity Index"
-          type="area"
-          data={sensorStream}
-          dataKey="activityIndex"
-          color="#16a34a"
-          height={300}
-        />
-        <SensorChart
-          title="Detected Events Timeline"
-          type="bar"
-          data={sensorStream}
-          dataKey="events"
-          color="#2563eb"
           height={300}
         />
       </div>
